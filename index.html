@@ -6,308 +6,439 @@
   <title>Alexa — 電商行銷策略師</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;0,14..32,900;1,14..32,400&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --bg:          #F8F7F4;
-      --card:        #FFFFFF;
-      --text:        #141414;
-      --muted:       #6B7280;
-      --accent:      #C94F1E;
-      --accent-soft: #FEF0EA;
-      --border:      #E5E7EB;
-      --nav-h:       60px;
+      --dark:   #111111;
+      --body:   #F7F5F2;
+      --card:   #FFFFFF;
+      --text:   #111111;
+      --muted:  #737373;
+      --light:  #E8E6E2;
+      --accent: #E03D1A;
+      --gold:   #F0B429;
+      --nav-h:  62px;
     }
 
     html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Inter', system-ui, sans-serif;
-      background: var(--bg);
+      background: var(--body);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.6;
+      overflow-x: hidden;
     }
 
-    /* ── Nav ── */
+    /* ─── Nav ─── */
     nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 300;
       height: var(--nav-h);
-      background: rgba(248,247,244,0.90);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 clamp(1.25rem, 5vw, 3rem);
+      padding: 0 clamp(1.5rem, 5vw, 3.5rem);
+      transition: background .3s, border-color .3s;
     }
-    .nav-logo { font-weight: 700; font-size: 1rem; letter-spacing: -.03em; }
+    nav.scrolled {
+      background: rgba(17,17,17,.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav-logo {
+      font-weight: 800; font-size: 1.125rem;
+      letter-spacing: -.04em; color: #fff;
+    }
     .nav-links { list-style: none; display: flex; gap: 2rem; }
     .nav-links a {
-      font-size: .8125rem; font-weight: 500; color: var(--muted);
-      text-decoration: none; transition: color .18s;
+      font-size: .8125rem; font-weight: 500;
+      color: rgba(255,255,255,.55); text-decoration: none;
+      transition: color .18s;
     }
-    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover { color: #fff; }
 
-    /* ── Layout helpers ── */
-    .wrap {
-      max-width: 1060px; margin: 0 auto;
-      padding: 5.5rem clamp(1.25rem, 5vw, 3rem);
-    }
-    .label {
-      display: inline-block; font-size: .6875rem; font-weight: 700;
-      letter-spacing: .12em; text-transform: uppercase; color: var(--accent);
-      margin-bottom: .875rem;
-    }
-    h2 {
-      font-size: clamp(1.625rem, 3vw, 2.125rem);
-      font-weight: 700; letter-spacing: -.03em; line-height: 1.2;
-    }
-    hr.divider { border: none; border-top: 1px solid var(--border); }
-
-    /* ── Hero ── */
+    /* ─── Hero ─── */
     #hero {
       min-height: 100svh;
-      display: flex; align-items: center;
-      padding-top: var(--nav-h);
+      background: var(--dark);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: var(--nav-h) clamp(1.5rem,5vw,3.5rem) clamp(3rem,6vw,5rem);
+      position: relative; overflow: hidden;
     }
-    #hero .wrap { padding-top: 0; padding-bottom: 0; }
-    .hero-eyebrow {
+
+    .hero-bg-text {
+      position: absolute; top: 50%; right: -2vw;
+      transform: translateY(-50%);
+      font-size: clamp(10rem, 22vw, 22rem);
+      font-weight: 900; letter-spacing: -.06em; line-height: 1;
+      color: rgba(255,255,255,.03);
+      pointer-events: none; user-select: none; white-space: nowrap;
+    }
+
+    .hero-badge {
       display: inline-flex; align-items: center; gap: .5rem;
-      font-size: .8125rem; font-weight: 500; color: var(--muted);
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 999px; padding: .3125rem .875rem; margin-bottom: 1.75rem;
+      font-size: .75rem; font-weight: 600; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 2rem;
     }
-    .hero-eyebrow::before {
-      content: ''; display: block; width: 7px; height: 7px;
+    .hero-badge::before {
+      content: ''; display: block; width: 8px; height: 8px;
       background: var(--accent); border-radius: 50%;
+      animation: pulse 2s infinite;
     }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .5; transform: scale(1.4); }
+    }
+
     h1 {
-      font-size: clamp(2.5rem, 6vw, 4.25rem);
-      font-weight: 700; letter-spacing: -.04em; line-height: 1.06;
-      max-width: 620px;
+      font-size: clamp(3rem, 7.5vw, 7rem);
+      font-weight: 900; letter-spacing: -.05em; line-height: .96;
+      color: #fff; max-width: 16ch;
     }
-    h1 em { font-style: normal; color: var(--accent); }
+    h1 .accent-word {
+      color: transparent;
+      -webkit-text-stroke: 2px var(--accent);
+    }
+    h1 .highlight { color: var(--accent); }
+
     .hero-sub {
       font-size: clamp(.9375rem, 1.5vw, 1.0625rem);
-      color: var(--muted); margin: 1.5rem 0 2.25rem; max-width: 460px;
+      color: rgba(255,255,255,.5);
+      margin: 1.75rem 0 2.5rem; max-width: 440px; line-height: 1.75;
     }
-    .hero-tags { display: flex; flex-wrap: wrap; gap: .4375rem; margin-bottom: 2.5rem; }
-    .tag {
-      font-size: .75rem; font-weight: 500; color: var(--muted);
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 999px; padding: .25rem .75rem;
+
+    .hero-bottom {
+      display: flex; align-items: flex-end;
+      justify-content: space-between; flex-wrap: wrap; gap: 2rem;
     }
-    .cta-row { display: flex; gap: .75rem; flex-wrap: wrap; }
+
+    .cta-group { display: flex; gap: .75rem; flex-wrap: wrap; }
     .btn {
-      display: inline-flex; align-items: center; gap: .375rem;
-      padding: .8125rem 1.625rem; border-radius: 10px;
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .875rem 1.75rem; border-radius: 10px;
       font-size: .9375rem; font-weight: 600; text-decoration: none;
-      transition: transform .15s, background .15s, color .15s;
+      transition: transform .15s, background .15s, color .15s, border-color .15s;
     }
     .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: var(--text); color: #fff; }
-    .btn-primary:hover { background: var(--accent); }
-    .btn-ghost {
-      background: transparent; color: var(--text);
-      border: 1.5px solid var(--border);
-    }
-    .btn-ghost:hover { background: var(--text); color: #fff; border-color: var(--text); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #c43216; }
+    .btn-ghost { background: transparent; color: rgba(255,255,255,.7); border: 1.5px solid rgba(255,255,255,.2); }
+    .btn-ghost:hover { border-color: rgba(255,255,255,.6); color: #fff; }
 
-    /* ── About ── */
-    .identities {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem; margin-top: 2rem;
+    .hero-tags { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .htag {
+      font-size: .75rem; font-weight: 500; color: rgba(255,255,255,.35);
+      border: 1px solid rgba(255,255,255,.1); border-radius: 999px;
+      padding: .3125rem .875rem;
     }
+
+    /* ─── Marquee ─── */
+    .marquee-wrap {
+      background: var(--accent); overflow: hidden;
+      padding: .875rem 0; white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-block;
+      animation: marquee 22s linear infinite;
+    }
+    .marquee-track span {
+      font-size: .8125rem; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; color: #fff;
+      margin: 0 2rem;
+    }
+    .marquee-track span.dot { margin: 0 .5rem; opacity: .5; }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ─── Section base ─── */
+    .section { padding: clamp(4rem,8vw,7rem) clamp(1.5rem,5vw,3.5rem); }
+    .section-inner { max-width: 1080px; margin: 0 auto; }
+
+    .eyebrow {
+      font-size: .6875rem; font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--accent);
+      display: block; margin-bottom: 1rem;
+    }
+    h2 {
+      font-size: clamp(1.875rem, 3.5vw, 2.75rem);
+      font-weight: 800; letter-spacing: -.04em; line-height: 1.1;
+    }
+
+    /* ─── About ─── */
+    #about { background: var(--dark); }
+    #about h2 { color: #fff; margin-bottom: 3rem; }
+    #about .eyebrow { color: rgba(255,255,255,.35); }
+
+    .identities { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px,1fr)); gap: 1.5px; }
+
     .id-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 18px; padding: 2rem;
-      transition: box-shadow .2s, transform .2s;
+      background: #181818; padding: 2.5rem 2rem;
+      border: 1px solid rgba(255,255,255,.06);
+      transition: background .2s;
+      position: relative; overflow: hidden;
     }
-    .id-card:hover { box-shadow: 0 4px 28px rgba(0,0,0,.06); transform: translateY(-2px); }
-    .id-icon {
-      width: 44px; height: 44px; font-size: 1.25rem;
-      display: flex; align-items: center; justify-content: center;
-      background: var(--accent-soft); border-radius: 12px; margin-bottom: 1.25rem;
+    .id-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--accent); transform: scaleX(0); transform-origin: left;
+      transition: transform .3s;
+    }
+    .id-card:hover { background: #1e1e1e; }
+    .id-card:hover::before { transform: scaleX(1); }
+
+    .id-num {
+      font-size: 3.5rem; font-weight: 900; letter-spacing: -.06em;
+      color: rgba(255,255,255,.06); line-height: 1; margin-bottom: 1.25rem;
     }
     .id-badge {
       font-size: .6875rem; font-weight: 700; letter-spacing: .08em;
-      text-transform: uppercase; color: var(--accent); margin-bottom: .25rem;
+      text-transform: uppercase; color: var(--accent); margin-bottom: .375rem;
     }
-    .id-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: .4rem; }
-    .id-card p  { font-size: .875rem; color: var(--muted); line-height: 1.75; }
+    .id-card h3 { font-size: 1.0625rem; font-weight: 700; color: #fff; margin-bottom: .75rem; }
+    .id-card p { font-size: .875rem; color: rgba(255,255,255,.45); line-height: 1.8; }
 
-    /* ── Services ── */
-    #services { background: var(--bg); }
-    .services-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1rem; margin-top: 2rem;
+    /* ─── Services ─── */
+    #services { background: var(--body); }
+    .services-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem;
     }
-    .svc-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 1.75rem;
-      transition: border-color .2s, box-shadow .2s;
+
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(305px,1fr)); gap: .875rem; }
+
+    .svc {
+      background: var(--card); border: 1px solid var(--light);
+      border-radius: 16px; padding: 2rem;
+      position: relative; overflow: hidden;
+      transition: box-shadow .2s, transform .2s;
     }
-    .svc-card:hover {
-      border-color: var(--accent);
-      box-shadow: 0 2px 20px rgba(201,79,30,.07);
+    .svc:hover {
+      box-shadow: 0 8px 40px rgba(224,61,26,.1);
+      transform: translateY(-3px);
     }
     .svc-num {
-      font-size: .6875rem; font-weight: 700; color: var(--accent);
-      letter-spacing: .06em; margin-bottom: .75rem;
+      font-size: 4.5rem; font-weight: 900; letter-spacing: -.06em;
+      color: rgba(17,17,17,.04); line-height: 1;
+      position: absolute; top: 1rem; right: 1.25rem;
     }
-    .svc-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: .375rem; }
-    .svc-card p  { font-size: .875rem; color: var(--muted); line-height: 1.75; }
-    .svc-tools   { display: flex; flex-wrap: wrap; gap: .375rem; margin-top: 1rem; }
+    .svc h3 { font-size: 1rem; font-weight: 700; margin-bottom: .5rem; }
+    .svc p { font-size: .875rem; color: var(--muted); line-height: 1.75; }
+    .svc-tools { display: flex; flex-wrap: wrap; gap: .375rem; margin-top: 1.25rem; }
     .tool {
-      font-size: .6875rem; font-weight: 500; color: var(--muted);
-      background: #F3F4F6; border: 1px solid var(--border);
-      border-radius: 6px; padding: .1875rem .5rem;
+      font-size: .6875rem; font-weight: 600; color: var(--muted);
+      background: var(--body); border: 1px solid var(--light);
+      border-radius: 6px; padding: .1875rem .5625rem;
     }
 
-    /* ── Case Studies ── */
-    .cases { display: grid; gap: 1.5rem; margin-top: 2rem; }
+    /* ─── Cases ─── */
+    #work { background: var(--body); padding-top: 0; }
+
+    .cases { display: grid; gap: 1.25rem; }
+
     .case {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 22px; padding: 2.5rem;
-      transition: box-shadow .22s;
+      background: var(--card); border: 1px solid var(--light);
+      border-radius: 20px; overflow: hidden;
+      transition: box-shadow .25s, transform .25s;
     }
-    .case:hover { box-shadow: 0 6px 36px rgba(0,0,0,.07); }
-    .case-meta {
+    .case:hover {
+      box-shadow: 0 12px 48px rgba(0,0,0,.08);
+      transform: translateY(-3px);
+    }
+
+    .case-body { padding: clamp(1.75rem,4vw,2.75rem); }
+
+    .case-top {
       display: flex; justify-content: space-between; align-items: flex-start;
-      flex-wrap: wrap; gap: .75rem; margin-bottom: 1.5rem;
+      flex-wrap: wrap; gap: .75rem; margin-bottom: 1.25rem;
     }
     .case-brand {
-      font-size: .6875rem; font-weight: 700; letter-spacing: .08em;
-      text-transform: uppercase; color: var(--accent); margin-bottom: .25rem;
+      font-size: .6875rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--accent);
     }
-    .case h3 { font-size: 1.125rem; font-weight: 600; }
     .case-type {
-      font-size: .75rem; font-weight: 500; color: var(--muted);
-      background: #F3F4F6; border-radius: 999px; padding: .3125rem .75rem;
-      white-space: nowrap; align-self: flex-start;
+      font-size: .75rem; font-weight: 600; color: var(--muted);
+      background: var(--body); border: 1px solid var(--light);
+      border-radius: 999px; padding: .3125rem .875rem;
+      white-space: nowrap;
+    }
+    .case h3 {
+      font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+      font-weight: 800; letter-spacing: -.03em; margin-bottom: 1rem;
     }
     .case-desc {
       font-size: .9375rem; color: var(--muted);
-      line-height: 1.8; margin-bottom: 2rem; max-width: 660px;
+      line-height: 1.8; max-width: 640px; margin-bottom: 2rem;
     }
-    .metrics { display: flex; flex-wrap: wrap; gap: .875rem; }
+
+    .metrics {
+      display: flex; flex-wrap: wrap; gap: 1px;
+      background: var(--light); border-radius: 12px; overflow: hidden;
+      margin-bottom: 1.75rem;
+    }
     .metric {
-      background: #F9FAFB; border: 1px solid var(--border);
-      border-radius: 12px; padding: 1rem 1.375rem; min-width: 120px;
+      flex: 1; min-width: 120px; background: var(--card);
+      padding: 1.25rem 1.5rem;
     }
     .metric-val {
-      font-size: 1.75rem; font-weight: 700; letter-spacing: -.04em; line-height: 1;
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 900; letter-spacing: -.05em; line-height: 1;
+      color: var(--text);
     }
-    .metric-val.placeholder { color: var(--muted); }
-    .metric-lbl { font-size: .75rem; color: var(--muted); margin-top: .3125rem; }
-    .case-tags {
-      display: flex; flex-wrap: wrap; gap: .4375rem;
-      margin-top: 1.625rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
-    }
+    .metric-val.tbd { color: var(--light); }
+    .metric-lbl { font-size: .75rem; color: var(--muted); margin-top: .375rem; }
+
+    .case-tags { display: flex; flex-wrap: wrap; gap: .4375rem; }
     .case-tag {
-      font-size: .8125rem; font-weight: 500;
-      background: var(--accent-soft); color: var(--accent);
-      border-radius: 6px; padding: .25rem .625rem;
+      font-size: .8125rem; font-weight: 600;
+      color: var(--accent); background: rgba(224,61,26,.07);
+      border-radius: 6px; padding: .3125rem .75rem;
     }
 
-    /* ── Contact ── */
-    #contact { text-align: center; }
-    .contact-inner {
-      background: var(--text); border-radius: 28px;
-      padding: clamp(3rem, 6vw, 5rem) 2rem;
-      max-width: 580px; margin: 0 auto;
-    }
-    .contact-inner .label { color: rgba(255,255,255,.45); }
-    .contact-inner h2 { color: #fff; margin: .5rem 0 .875rem; }
-    .contact-inner p { color: rgba(255,255,255,.55); font-size: .9375rem; margin-bottom: 2rem; }
-    .contact-btn {
-      display: inline-flex; align-items: center; gap: .5rem;
-      background: rgba(255,255,255,.1); color: #fff;
-      padding: .875rem 1.75rem; border-radius: 10px;
-      text-decoration: none; font-weight: 500; font-size: .9375rem;
-      border: 1px solid rgba(255,255,255,.15);
-      transition: background .18s;
-    }
-    .contact-btn:hover { background: rgba(255,255,255,.2); }
+    /* ─── Contact ─── */
+    #contact { background: var(--dark); }
+    #contact .section-inner { max-width: 680px; margin: 0 auto; text-align: center; }
 
-    /* ── Footer ── */
+    .contact-kicker {
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 900; letter-spacing: -.05em; line-height: 1.05;
+      color: #fff; margin-bottom: 1.25rem;
+    }
+    .contact-kicker span { color: var(--accent); }
+
+    .contact-sub {
+      font-size: 1rem; color: rgba(255,255,255,.45);
+      margin-bottom: 2.5rem; line-height: 1.75;
+    }
+    .contact-link {
+      display: inline-flex; align-items: center; gap: .625rem;
+      background: rgba(255,255,255,.07); color: #fff;
+      padding: 1rem 2rem; border-radius: 12px;
+      text-decoration: none; font-weight: 600; font-size: 1rem;
+      border: 1px solid rgba(255,255,255,.12);
+      transition: background .2s, border-color .2s;
+    }
+    .contact-link:hover { background: rgba(255,255,255,.13); border-color: rgba(255,255,255,.3); }
+
+    /* ─── Footer ─── */
     footer {
-      text-align: center; padding: 2rem;
-      font-size: .8125rem; color: var(--muted);
-      border-top: 1px solid var(--border);
+      background: var(--dark);
+      border-top: 1px solid rgba(255,255,255,.06);
+      padding: 1.75rem clamp(1.5rem,5vw,3.5rem);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: .75rem;
     }
+    footer p { font-size: .8125rem; color: rgba(255,255,255,.25); }
+    footer a { font-size: .8125rem; color: rgba(255,255,255,.25); text-decoration: none; }
+    footer a:hover { color: rgba(255,255,255,.55); }
 
-    /* ── Mobile ── */
+    /* ─── Scroll reveal ─── */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+
+    /* ─── Mobile ─── */
     @media (max-width: 640px) {
       .nav-links { display: none; }
-      .btn-ghost  { display: none; }
-      .case       { padding: 1.5rem; }
-      .metric     { min-width: 100px; }
-      .metric-val { font-size: 1.375rem; }
+      .btn-ghost { display: none; }
+      .hero-bg-text { font-size: 8rem; opacity: .5; }
+      .hero-bottom { flex-direction: column; align-items: flex-start; }
+      .hero-tags { display: none; }
+      h1 .accent-word { -webkit-text-stroke-width: 1.5px; }
+      .metric { min-width: 90px; }
     }
   </style>
 </head>
 <body>
 
-<!-- Nav -->
-<nav>
+<!-- ─── Nav ─── -->
+<nav id="nav">
   <span class="nav-logo">Alexa</span>
   <ul class="nav-links">
     <li><a href="#about">關於我</a></li>
-    <li><a href="#services">服務項目</a></li>
-    <li><a href="#work">專案案例</a></li>
+    <li><a href="#services">服務</a></li>
+    <li><a href="#work">案例</a></li>
     <li><a href="#contact">聯絡</a></li>
   </ul>
 </nav>
 
-<!-- Hero -->
+<!-- ─── Hero ─── -->
 <section id="hero">
-  <div class="wrap">
-    <div class="hero-eyebrow">台灣電商行銷策略師・可接案</div>
-    <h1>用數據說話，<br>讓品牌<em>真的賣出去</em></h1>
-    <p class="hero-sub">
-      廣告投放、CRM 到整合行銷規劃，深耕電商三年，從零食到高粱酒，幫品牌找對受眾、把預算花在刀口上。
-    </p>
-    <div class="hero-tags">
-      <span class="tag">Meta / Google 廣告</span>
-      <span class="tag">電商 CRM</span>
-      <span class="tag">LINE OA</span>
-      <span class="tag">文案企劃</span>
-      <span class="tag">數據分析</span>
-      <span class="tag">活動策略</span>
-    </div>
-    <div class="cta-row">
+  <div class="hero-bg-text" aria-hidden="true">MARKETING</div>
+  <div class="hero-badge">台灣電商行銷策略師・Open to Work</div>
+  <h1>把預算<br>花在<span class="highlight">刀口上</span><br>的<span class="accent-word">行銷人</span></h1>
+  <p class="hero-sub">廣告投放、CRM 到整合規劃，三年電商實戰，從零食到高粱酒，用數據決策、讓品牌真的賣出去。</p>
+  <div class="hero-bottom">
+    <div class="cta-group">
       <a href="#work" class="btn btn-primary">看專案案例 →</a>
       <a href="#contact" class="btn btn-ghost">洽詢合作</a>
+    </div>
+    <div class="hero-tags">
+      <span class="htag">Meta / Google 廣告</span>
+      <span class="htag">電商 CRM</span>
+      <span class="htag">LINE OA</span>
+      <span class="htag">文案企劃</span>
+      <span class="htag">數據分析</span>
     </div>
   </div>
 </section>
 
-<hr class="divider">
+<!-- ─── Marquee ─── -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Meta Ads</span><span class="dot">·</span>
+    <span>Google Ads</span><span class="dot">·</span>
+    <span>LINE OA</span><span class="dot">·</span>
+    <span>CRM 分眾</span><span class="dot">·</span>
+    <span>電商運營</span><span class="dot">·</span>
+    <span>文案企劃</span><span class="dot">·</span>
+    <span>數據分析</span><span class="dot">·</span>
+    <span>活動策略</span><span class="dot">·</span>
+    <span>受眾研究</span><span class="dot">·</span>
+    <span>整合行銷</span><span class="dot">·</span>
+    <span>Meta Ads</span><span class="dot">·</span>
+    <span>Google Ads</span><span class="dot">·</span>
+    <span>LINE OA</span><span class="dot">·</span>
+    <span>CRM 分眾</span><span class="dot">·</span>
+    <span>電商運營</span><span class="dot">·</span>
+    <span>文案企劃</span><span class="dot">·</span>
+    <span>數據分析</span><span class="dot">·</span>
+    <span>活動策略</span><span class="dot">·</span>
+    <span>受眾研究</span><span class="dot">·</span>
+    <span>整合行銷</span><span class="dot">·</span>
+  </div>
+</div>
 
-<!-- About -->
-<section id="about">
-  <div class="wrap">
-    <span class="label">About</span>
-    <h2>三個身份，<br>一套全鏈路思維</h2>
+<!-- ─── About ─── -->
+<section id="about" class="section">
+  <div class="section-inner">
+    <span class="eyebrow">About</span>
+    <h2 class="reveal" style="color:#fff; margin-bottom:3rem;">三個身份，<br>一套全鏈路思維</h2>
     <div class="identities">
 
-      <div class="id-card">
-        <div class="id-icon">🦐</div>
+      <div class="id-card reveal reveal-delay-1">
+        <div class="id-num">01</div>
         <div class="id-badge">大眼蝦 / 喜蝦</div>
         <h3>品牌端行銷</h3>
         <p>主責零食電商官網運營、廣告投放、活動規劃、會員 CRM 與素材企劃，深度參與品牌從流量到轉單的完整路徑。</p>
       </div>
 
-      <div class="id-card">
-        <div class="id-icon">🏢</div>
+      <div class="id-card reveal reveal-delay-2">
+        <div class="id-num">02</div>
         <div class="id-badge">行銷工作室</div>
         <h3>共同創辦人</h3>
-        <p>協助酒類、食品品牌做整體行銷規劃，涵蓋受眾研究、廣告素材、CRM 策略，提供從品牌定位到執行落地的一站式支援。</p>
+        <p>協助酒類、食品品牌做整體行銷規劃，涵蓋受眾研究、廣告素材、CRM 策略，從品牌定位到執行落地一站式支援。</p>
       </div>
 
-      <div class="id-card">
-        <div class="id-icon">💼</div>
+      <div class="id-card reveal reveal-delay-3">
+        <div class="id-num">03</div>
         <div class="id-badge">自由接案</div>
         <h3>電商行銷顧問</h3>
         <p>協助保健品牌做電商企劃、影音素材規劃、文案撰寫，擅長快速理解品牌背景、給出落地可執行的行銷計劃。</p>
@@ -317,73 +448,68 @@
   </div>
 </section>
 
-<hr class="divider">
-
-<!-- Services -->
-<section id="services">
-  <div class="wrap">
-    <span class="label">Services</span>
-    <h2>服務項目</h2>
+<!-- ─── Services ─── -->
+<section id="services" class="section">
+  <div class="section-inner">
+    <div class="services-header">
+      <div>
+        <span class="eyebrow">Services</span>
+        <h2 class="reveal">服務項目</h2>
+      </div>
+    </div>
     <div class="services-grid">
 
-      <div class="svc-card">
+      <div class="svc reveal reveal-delay-1">
         <div class="svc-num">01</div>
         <h3>廣告投放</h3>
-        <p>Meta 與 Google 廣告策略、受眾設定、素材切角方向，從測試期到穩定期的預算分配與成效優化。</p>
+        <p>Meta 與 Google 廣告策略、受眾設定、素材切角，從測試期到穩定期的預算分配與成效優化。</p>
         <div class="svc-tools">
-          <span class="tool">Meta Ads</span>
-          <span class="tool">Google Ads</span>
+          <span class="tool">Meta Ads</span><span class="tool">Google Ads</span>
         </div>
       </div>
 
-      <div class="svc-card">
+      <div class="svc reveal reveal-delay-2">
         <div class="svc-num">02</div>
         <h3>電商運營</h3>
-        <p>節慶活動規劃、促銷節奏管理、官網轉換率優化，協助品牌把流量變訂單、讓舊客持續回購。</p>
+        <p>節慶活動規劃、促銷節奏管理、官網轉換率優化，把流量變訂單、讓舊客持續回購。</p>
         <div class="svc-tools">
-          <span class="tool">Shopline</span>
-          <span class="tool">Waca</span>
+          <span class="tool">Shopline</span><span class="tool">Waca</span>
         </div>
       </div>
 
-      <div class="svc-card">
+      <div class="svc reveal reveal-delay-3">
         <div class="svc-num">03</div>
         <h3>內容與文案</h3>
-        <p>社群貼文、EDM、廣告主文、產品頁描述，有鉤點有痛點，依平台屬性調整語氣風格。</p>
+        <p>社群貼文、EDM、廣告主文、產品頁，有鉤點有痛點，依平台屬性調整語氣風格。</p>
         <div class="svc-tools">
-          <span class="tool">IG / FB</span>
-          <span class="tool">LINE OA</span>
-          <span class="tool">EDM</span>
+          <span class="tool">IG / FB</span><span class="tool">LINE OA</span><span class="tool">EDM</span>
         </div>
       </div>
 
-      <div class="svc-card">
+      <div class="svc reveal reveal-delay-1">
         <div class="svc-num">04</div>
         <h3>CRM 與會員經營</h3>
-        <p>LINE OA 分眾設計、會員名單培養、再行銷流程建立，讓每一塊預算都花在最該花的人身上。</p>
+        <p>LINE OA 分眾設計、會員名單培養、再行銷流程建立，讓預算花在最該花的人身上。</p>
         <div class="svc-tools">
-          <span class="tool">LINE OA</span>
-          <span class="tool">C360+</span>
+          <span class="tool">LINE OA</span><span class="tool">C360+</span>
         </div>
       </div>
 
-      <div class="svc-card">
+      <div class="svc reveal reveal-delay-2">
         <div class="svc-num">05</div>
         <h3>數據分析</h3>
-        <p>廣告成效報表、銷售趨勢解讀、異常標注與追蹤，數字說成人話，直接給你「下一步怎麼做」。</p>
+        <p>廣告成效報表、銷售趨勢解讀、異常標注與追蹤，數字說成人話，直接給「下一步怎麼做」。</p>
         <div class="svc-tools">
-          <span class="tool">GA4</span>
-          <span class="tool">Meta 後台</span>
+          <span class="tool">GA4</span><span class="tool">Meta 後台</span>
         </div>
       </div>
 
-      <div class="svc-card">
+      <div class="svc reveal reveal-delay-3">
         <div class="svc-num">06</div>
         <h3>整合行銷規劃</h3>
         <p>新品牌導入、短期接案整體規劃，從受眾洞察到執行時程，給出可直接落地的行銷策略。</p>
         <div class="svc-tools">
-          <span class="tool">品牌策略</span>
-          <span class="tool">受眾研究</span>
+          <span class="tool">品牌策略</span><span class="tool">受眾研究</span>
         </div>
       </div>
 
@@ -391,112 +517,113 @@
   </div>
 </section>
 
-<hr class="divider">
-
-<!-- Case Studies -->
-<section id="work">
-  <div class="wrap">
-    <span class="label">Case Studies</span>
-    <h2>專案案例</h2>
+<!-- ─── Cases ─── -->
+<section id="work" class="section" style="padding-top:0;">
+  <div class="section-inner">
+    <span class="eyebrow">Case Studies</span>
+    <h2 class="reveal" style="margin-bottom:2.5rem;">專案案例</h2>
     <div class="cases">
 
-      <!-- Case 1 -->
-      <div class="case">
-        <div class="case-meta">
-          <div>
-            <div class="case-brand">大眼蝦 / 喜蝦</div>
-            <h3>零食電商全鏈路行銷操盤</h3>
+      <div class="case reveal">
+        <div class="case-body">
+          <div class="case-top">
+            <div>
+              <div class="case-brand">大眼蝦 / 喜蝦</div>
+              <h3>零食電商全鏈路行銷操盤</h3>
+            </div>
+            <span class="case-type">電商品牌</span>
           </div>
-          <span class="case-type">電商品牌</span>
-        </div>
-        <p class="case-desc">
-          主責零食伴手禮電商的廣告投放、活動節奏規劃與 CRM 分眾，從節慶檔期到日常促購，建立可持續的流量轉換架構，協助品牌系統性地拉高回購率。
-        </p>
-        <div class="metrics">
-          <div class="metric">
-            <div class="metric-val placeholder">—</div>
-            <div class="metric-lbl">ROAS 提升</div>
+          <p class="case-desc">
+            主責零食伴手禮電商的廣告投放、活動節奏規劃與 CRM 分眾，從節慶檔期到日常促購，建立可持續的流量轉換架構，系統性拉高回購率。
+          </p>
+          <div class="metrics">
+            <div class="metric">
+              <div class="metric-val tbd">—</div>
+              <div class="metric-lbl">ROAS 提升</div>
+            </div>
+            <div class="metric">
+              <div class="metric-val tbd">—</div>
+              <div class="metric-lbl">會員回購率</div>
+            </div>
+            <div class="metric">
+              <div class="metric-val tbd">—</div>
+              <div class="metric-lbl">月活躍會員</div>
+            </div>
           </div>
-          <div class="metric">
-            <div class="metric-val placeholder">—</div>
-            <div class="metric-lbl">會員回購率</div>
+          <div class="case-tags">
+            <span class="case-tag">廣告投放</span>
+            <span class="case-tag">CRM</span>
+            <span class="case-tag">電商運營</span>
+            <span class="case-tag">文案企劃</span>
           </div>
-          <div class="metric">
-            <div class="metric-val placeholder">—</div>
-            <div class="metric-lbl">月活躍會員</div>
-          </div>
-        </div>
-        <div class="case-tags">
-          <span class="case-tag">廣告投放</span>
-          <span class="case-tag">CRM</span>
-          <span class="case-tag">電商運營</span>
-          <span class="case-tag">文案企劃</span>
         </div>
       </div>
 
-      <!-- Case 2 -->
-      <div class="case">
-        <div class="case-meta">
-          <div>
-            <div class="case-brand">皇家酒廠 高粱酒</div>
-            <h3>傳統酒品牌數位行銷規劃</h3>
+      <div class="case reveal">
+        <div class="case-body">
+          <div class="case-top">
+            <div>
+              <div class="case-brand">皇家酒廠 高粱酒</div>
+              <h3>傳統酒品牌數位行銷規劃</h3>
+            </div>
+            <span class="case-type">行銷工作室</span>
           </div>
-          <span class="case-type">行銷工作室</span>
-        </div>
-        <p class="case-desc">
-          協助高粱酒品牌建立數位行銷體系，從受眾研究、廣告素材切角到會員培養策略，打通線上流量到品牌好感度的路徑，找到差異化定位空間。
-        </p>
-        <div class="metrics">
-          <div class="metric">
-            <div class="metric-val placeholder">—</div>
-            <div class="metric-lbl">廣告 CTR</div>
+          <p class="case-desc">
+            協助高粱酒品牌建立數位行銷體系，從受眾研究、廣告素材切角到會員培養策略，打通線上流量到品牌好感度的路徑，找到差異化定位空間。
+          </p>
+          <div class="metrics">
+            <div class="metric">
+              <div class="metric-val tbd">—</div>
+              <div class="metric-lbl">廣告 CTR</div>
+            </div>
+            <div class="metric">
+              <div class="metric-val tbd">—</div>
+              <div class="metric-lbl">社群互動成長</div>
+            </div>
+            <div class="metric">
+              <div class="metric-val tbd">—</div>
+              <div class="metric-lbl">執行專案數</div>
+            </div>
           </div>
-          <div class="metric">
-            <div class="metric-val placeholder">—</div>
-            <div class="metric-lbl">社群互動成長</div>
+          <div class="case-tags">
+            <span class="case-tag">整合行銷規劃</span>
+            <span class="case-tag">廣告投放</span>
+            <span class="case-tag">品牌策略</span>
           </div>
-          <div class="metric">
-            <div class="metric-val placeholder">—</div>
-            <div class="metric-lbl">執行專案數</div>
-          </div>
-        </div>
-        <div class="case-tags">
-          <span class="case-tag">整合行銷規劃</span>
-          <span class="case-tag">廣告投放</span>
-          <span class="case-tag">品牌策略</span>
         </div>
       </div>
 
-      <!-- Case 3 -->
-      <div class="case">
-        <div class="case-meta">
-          <div>
-            <div class="case-brand">保健品牌（接案）</div>
-            <h3>保健電商品牌行銷從零規劃</h3>
+      <div class="case reveal">
+        <div class="case-body">
+          <div class="case-top">
+            <div>
+              <div class="case-brand">保健品牌（接案）</div>
+              <h3>保健電商品牌行銷從零規劃</h3>
+            </div>
+            <span class="case-type">自由接案</span>
           </div>
-          <span class="case-type">自由接案</span>
-        </div>
-        <p class="case-desc">
-          以外部顧問身份協助保健品牌建立電商行銷架構，包含產品頁文案、影音素材方向規劃、廣告受眾策略，快速啟動品牌線上聲量。
-        </p>
-        <div class="metrics">
-          <div class="metric">
-            <div class="metric-val placeholder">—</div>
-            <div class="metric-lbl">從規劃到上線</div>
+          <p class="case-desc">
+            以外部顧問身份協助保健品牌建立電商行銷架構，包含產品頁文案、影音素材方向規劃、廣告受眾策略，快速啟動品牌線上聲量。
+          </p>
+          <div class="metrics">
+            <div class="metric">
+              <div class="metric-val tbd">—</div>
+              <div class="metric-lbl">從規劃到上線</div>
+            </div>
+            <div class="metric">
+              <div class="metric-val tbd">—</div>
+              <div class="metric-lbl">首月轉換率</div>
+            </div>
+            <div class="metric">
+              <div class="metric-val tbd">—</div>
+              <div class="metric-lbl">素材方向數</div>
+            </div>
           </div>
-          <div class="metric">
-            <div class="metric-val placeholder">—</div>
-            <div class="metric-lbl">首月轉換率</div>
+          <div class="case-tags">
+            <span class="case-tag">電商企劃</span>
+            <span class="case-tag">影音素材</span>
+            <span class="case-tag">文案撰寫</span>
           </div>
-          <div class="metric">
-            <div class="metric-val placeholder">—</div>
-            <div class="metric-lbl">素材方向數</div>
-          </div>
-        </div>
-        <div class="case-tags">
-          <span class="case-tag">電商企劃</span>
-          <span class="case-tag">影音素材</span>
-          <span class="case-tag">文案撰寫</span>
         </div>
       </div>
 
@@ -504,25 +631,42 @@
   </div>
 </section>
 
-<hr class="divider">
-
-<!-- Contact -->
-<section id="contact">
-  <div class="wrap">
-    <div class="contact-inner">
-      <span class="label">Contact</span>
-      <h2>一起讓品牌成長</h2>
-      <p>接案、求職洽詢，或只是想聊聊行銷都歡迎。</p>
-      <a href="mailto:yonueega@gmail.com" class="contact-btn">
-        ✉&nbsp; yonueega@gmail.com
-      </a>
-    </div>
+<!-- ─── Contact ─── -->
+<section id="contact" class="section">
+  <div class="section-inner">
+    <p class="contact-kicker reveal">一起讓<br>品牌<span>成長</span></p>
+    <p class="contact-sub reveal">接案、求職洽詢，或只是想聊聊行銷都歡迎。</p>
+    <a href="mailto:yonueega@gmail.com" class="contact-link reveal">
+      ✉&ensp;yonueega@gmail.com
+    </a>
   </div>
 </section>
 
+<!-- ─── Footer ─── -->
 <footer>
-  © 2026 Alexa · 台灣電商行銷策略師
+  <p>© 2026 Alexa</p>
+  <a href="#hero">回頂端 ↑</a>
 </footer>
+
+<script>
+  // Nav scroll state
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
 
 </body>
 </html>
